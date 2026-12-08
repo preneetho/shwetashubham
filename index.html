@@ -356,11 +356,12 @@ section.alt .chip{background:var(--bg)}
 
 /* ---------- gallery + lightbox ---------- */
 .gal{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px}
-.gal figure{margin:0; position:relative; border-radius:var(--radius); overflow:hidden; background:var(--line); cursor:zoom-in; aspect-ratio:4/3; box-shadow:var(--shadow)}
+.gal figure{margin:0; position:relative; border-radius:var(--radius); overflow:hidden; background:var(--line); cursor:zoom-in; aspect-ratio:16/9; box-shadow:var(--shadow)}
 .gal img{width:100%; height:100%; object-fit:cover; transition:transform .45s ease}
 .gal figure:hover img{transform:scale(1.06)}
 .gal figcaption{position:absolute; inset:auto 0 0 0; padding:26px 14px 12px; color:#fff; font-size:.9rem; font-weight:600;
   background:linear-gradient(to top, rgba(6,26,22,.85), transparent)}
+.gal figure.captioned-photo figcaption{display:none}
 .gal figure:focus-visible{outline:3px solid var(--gold); outline-offset:3px}
 .lb{position:fixed; inset:0; z-index:200; background:rgba(6,20,17,.93); display:none; align-items:center; justify-content:center; padding:24px}
 .lb.open{display:flex}
@@ -1090,7 +1091,7 @@ window.phFallback = function(img){
       <p>A glimpse of the amenities and spaces our residents share.</p>
     </div>
     <div class="gal" id="gal">
-      <figure tabindex="0" data-cap="Club House — bookable in morning and evening sessions">
+      <figure class="captioned-photo" tabindex="0" data-cap="Club House — bookable in morning and evening sessions">
         <img src="images/gallery/clubhouse-hall.jpeg" alt="Club House" data-c1="#14564a" data-c2="#0b3a32" onerror="phFallback(this)" loading="lazy">
         <figcaption>Club House</figcaption>
       </figure>
@@ -1098,7 +1099,7 @@ window.phFallback = function(img){
         <img src="images/gallery/pool.jpg" alt="Swimming Pool" data-c1="#15616d" data-c2="#0a3540" onerror="phFallback(this)" loading="lazy">
         <figcaption>Swimming Pool</figcaption>
       </figure>
-      <figure tabindex="0" data-cap="Gym — open 5 AM–12 PM and 5 PM–9 PM, age 14 and above">
+      <figure class="captioned-photo" tabindex="0" data-cap="Gym — open 5 AM–12 PM and 5 PM–9 PM, age 14 and above">
         <img src="images/gallery/gym-fitness-centre.jpeg" alt="Gym" data-c1="#3d3a52" data-c2="#1b1a2c" onerror="phFallback(this)" loading="lazy">
         <figcaption>Gym</figcaption>
       </figure>

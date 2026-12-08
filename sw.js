@@ -15,7 +15,7 @@
 
    Bump VERSION whenever the files in SHELL change.
    ============================================================ */
-var VERSION = "ss-shell-v22";
+var VERSION = "ss-shell-v23";
 
 var SHELL = [
   "./",

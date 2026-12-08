@@ -672,8 +672,10 @@
           /^gym\.(?:jpe?g|png)$/i.test(String(file || "").trim())) {
         file = "gym-fitness-centre.jpeg";
       }
+      var captioned = /^(?:clubhouse-hall|gym-fitness-centre)\.jpeg$/i.test(String(file || "").trim());
       var srcs = photoSrcs(file, "gallery");
-      return '<figure tabindex="0" data-cap="' + esc(r.caption || r.title) + '">' +
+      return '<figure' + (captioned ? ' class="captioned-photo"' : '') +
+        ' tabindex="0" data-cap="' + esc(r.caption || r.title) + '">' +
         '<img src="' + esc(srcs[0] || imgSrc(file, "gallery")) + '" alt="' + esc(r.title) + '"' +
         ' data-alt="' + esc(srcs.slice(1).join("|")) + '"' +
         ' data-c1="' + esc(r.colour1 || r.color1 || "#14564a") + '"' +
