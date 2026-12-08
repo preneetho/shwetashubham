@@ -672,7 +672,7 @@
           /^gym\.(?:jpe?g|png)$/i.test(String(file || "").trim())) {
         file = "gym-fitness-centre.jpeg";
       }
-      var captioned = /^(?:clubhouse-hall|gym-fitness-centre)\.jpeg$/i.test(String(file || "").trim());
+      var captioned = /^(?:club\s*house|gym)$/i.test(String(r.title || "").trim());
       var srcs = photoSrcs(file, "gallery");
       return '<figure' + (captioned ? ' class="captioned-photo"' : '') +
         ' tabindex="0" data-cap="' + esc(r.caption || r.title) + '">' +
@@ -718,9 +718,16 @@
     return m ? m[1] : "";
   }
 
-  /* Drive hands the same file out from more than one host, and which of
-     them answers has changed over the years. Rather than bet on one, every
-     candidate is returned and the page tries the next if a photo fails. */
+  function oneDriveContent(u) {
+    try {
+      var encoded = btoa(unescape(encodeURIComponent(String(u))))
+        .replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
+      return "https://api.onedrive.com/v1.0/shares/u!" + encoded + "/root/content";
+    } catch (e) { return ""; }
+  }
+
+  /* Drive and OneDrive share links open viewer pages, not image files.
+     Convert them to public image endpoints before putting them in <img>. */
   function photoSrcs(raw, folder) {
     var f = String(raw === undefined || raw === null ? "" : raw).trim();
     if (!f) return [];
@@ -730,6 +737,10 @@
       return ["https://lh3.googleusercontent.com/d/" + id + "=w1600",
         "https://drive.google.com/thumbnail?id=" + id + "&sz=w1600",
         "https://drive.google.com/uc?export=view&id=" + id];
+    }
+    if (/^https?:\/\/(?:1drv\.ms|[^\/]*onedrive\.live\.com|[^\/]*sharepoint\.com)\//i.test(f)) {
+      var oneDrive = oneDriveContent(f);
+      return oneDrive ? [oneDrive] : [f];
     }
     return [imgSrc(f, folder || "events")];
   }

@@ -566,7 +566,8 @@ const check = (name, pass, detail) => { results.push([name, pass, detail]); };
       "Fire safety,fire.jpg,Know your exits\r\n" +
       "Archive,old/legacy.jpg,Filed somewhere else\r\n" +
       "Copied path,images/posters/copied.jpg,Pasted straight out of the repo\r\n" +
-      "From Drive,https://drive.google.com/file/d/CCCCCCCCCCCC/view?usp=sharing,Shared folder\r\n";
+      "From Drive,https://drive.google.com/file/d/CCCCCCCCCCCC/view?usp=sharing,Shared folder\r\n" +
+      "From OneDrive,https://1drv.ms/i/s!AbCdEfGhIjKl?e=1234,Shared file\r\n";
     const w = makeDom(serve({ posters: csv }));
     await wait();
     const src = [].map.call(w.document.querySelectorAll("#posGrid img"),
@@ -585,6 +586,9 @@ const check = (name, pass, detail) => { results.push([name, pass, detail]); };
       ([].slice.call(w.document.querySelectorAll("#posGrid img"))[4]
         .getAttribute("data-alt") || "").split("|").length === 2,
       [].slice.call(w.document.querySelectorAll("#posGrid img"))[4].getAttribute("data-alt"));
+    check("a OneDrive share link is turned into a poster image",
+      src[5] === "https://api.onedrive.com/v1.0/shares/u!aHR0cHM6Ly8xZHJ2Lm1zL2kvcyFBYkNkRWZHaElqS2w_ZT0xMjM0/root/content",
+      src[5]);
     check("the posters ask Google for no referrer",
       [].every.call(w.document.querySelectorAll("#posGrid img"),
         i => i.getAttribute("referrerpolicy") === "no-referrer"), "all set");
@@ -593,7 +597,8 @@ const check = (name, pass, detail) => { results.push([name, pass, detail]); };
       gallery: "title,file,caption,colour1,colour2\r\nClub House,clubhouse.jpeg,The hall,#14564a,#0b3a32\r\n" +
         "Gym,gym.jpeg,The gym,#3d3a52,#1b1a2c\r\n" +
         "Pool,pool.jpg,The pool,#111,#222\r\n" +
-        "Holi,https://drive.google.com/file/d/DDDDDDDDDDDD/view?usp=sharing,Colours,,\r\n"
+        "Holi,https://drive.google.com/file/d/DDDDDDDDDDDD/view?usp=sharing,Colours,,\r\n" +
+        "OneDrive Hall,https://1drv.ms/i/s!MnOpQrStUvWx?e=5678,Remote photo,,\r\n"
     }));
     await wait();
     const gi = [].slice.call(g.document.querySelectorAll("#gal img"));
@@ -616,6 +621,9 @@ const check = (name, pass, detail) => { results.push([name, pass, detail]); };
     check("a gallery photo keeps the other Drive hosts to fall back on",
       (gi[3].getAttribute("data-alt") || "").split("|").length === 2,
       gi[3].getAttribute("data-alt"));
+    check("a OneDrive share link is turned into a gallery image",
+      gi[4].getAttribute("src") === "https://api.onedrive.com/v1.0/shares/u!aHR0cHM6Ly8xZHJ2Lm1zL2kvcyFNbk9wUXJTdFV2V3g_ZT01Njc4/root/content",
+      gi[4].getAttribute("src"));
     check("the gallery asks Google for no referrer",
       gi.every(i => i.getAttribute("referrerpolicy") === "no-referrer"), "all set");
     check("a gallery photo still carries its placeholder colours",

@@ -143,11 +143,13 @@ stays tidy as photos are added:
 | `images/memories/` | Optimised community collage used by the Memories archive card |
 | `images/posters/` | The 9:16 guideline posters |
 | `images/gallery/` | Amenity photographs |
-| `images/events/` | Event photographs, if not linked from Google Drive |
+| `images/events/` | Event photographs, if not linked from cloud storage |
 
-In the Google Sheet, the `file` column takes **just the file name** —
-`poster-parking.jpg`. The site adds the section folder itself, so photos can be
-re-filed without touching the sheet. A full `https://` link is used as written.
+In the Google Sheet, the `file` column accepts either a local file name such as
+`poster-parking.jpg`, a public Google Drive share link, or a public OneDrive
+share link. For local names, the site adds the section folder itself. Cloud
+files must be shared as **Anyone with the link can view**, without requiring
+sign-in; paste the ordinary share link and the site converts it for display.
 
 Gallery photos are generated placeholders. To use real ones, drop files into
 `images/gallery/` with these exact names — no HTML edit needed:
