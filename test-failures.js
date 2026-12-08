@@ -591,6 +591,7 @@ const check = (name, pass, detail) => { results.push([name, pass, detail]); };
 
     const g = makeDom(serve({
       gallery: "title,file,caption,colour1,colour2\r\nClub House,clubhouse.jpeg,The hall,#14564a,#0b3a32\r\n" +
+        "Gym,gym.jpeg,The gym,#3d3a52,#1b1a2c\r\n" +
         "Pool,pool.jpg,The pool,#111,#222\r\n" +
         "Holi,https://drive.google.com/file/d/DDDDDDDDDDDD/view?usp=sharing,Colours,,\r\n"
     }));
@@ -599,20 +600,23 @@ const check = (name, pass, detail) => { results.push([name, pass, detail]); };
     check("the legacy clubhouse file name resolves to the replacement photo",
       gi[0].getAttribute("src") === "images/gallery/clubhouse-hall.jpeg",
       gi[0].getAttribute("src"));
-    check("a bare gallery name is served from images/gallery/",
-      gi[1].getAttribute("src") === "images/gallery/pool.jpg",
+    check("the legacy gym file name resolves to the replacement photo",
+      gi[1].getAttribute("src") === "images/gallery/gym-fitness-centre.jpeg",
       gi[1].getAttribute("src"));
-    check("a Drive share link is turned into a gallery photo",
-      gi[2].getAttribute("src") === "https://lh3.googleusercontent.com/d/DDDDDDDDDDDD=w1600",
+    check("a bare gallery name is served from images/gallery/",
+      gi[2].getAttribute("src") === "images/gallery/pool.jpg",
       gi[2].getAttribute("src"));
+    check("a Drive share link is turned into a gallery photo",
+      gi[3].getAttribute("src") === "https://lh3.googleusercontent.com/d/DDDDDDDDDDDD=w1600",
+      gi[3].getAttribute("src"));
     check("a gallery photo keeps the other Drive hosts to fall back on",
-      (gi[2].getAttribute("data-alt") || "").split("|").length === 2,
-      gi[2].getAttribute("data-alt"));
+      (gi[3].getAttribute("data-alt") || "").split("|").length === 2,
+      gi[3].getAttribute("data-alt"));
     check("the gallery asks Google for no referrer",
       gi.every(i => i.getAttribute("referrerpolicy") === "no-referrer"), "all set");
     check("a gallery photo still carries its placeholder colours",
-      gi[1].getAttribute("data-c1") === "#111" && gi[1].getAttribute("data-c2") === "#222",
-      gi[1].getAttribute("data-c1") + " " + gi[1].getAttribute("data-c2"));
+      gi[2].getAttribute("data-c1") === "#111" && gi[2].getAttribute("data-c2") === "#222",
+      gi[2].getAttribute("data-c1") + " " + gi[2].getAttribute("data-c2"));
   }
 
   /* 19. the carousel dots track whatever the sheet renders */

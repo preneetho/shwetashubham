@@ -668,6 +668,10 @@
           /^clubhouse\.(?:jpe?g|png)$/i.test(String(file || "").trim())) {
         file = "clubhouse-hall.jpeg";
       }
+      if (/^gym$/i.test(String(r.title || "").trim()) &&
+          /^gym\.(?:jpe?g|png)$/i.test(String(file || "").trim())) {
+        file = "gym-fitness-centre.jpeg";
+      }
       var srcs = photoSrcs(file, "gallery");
       return '<figure tabindex="0" data-cap="' + esc(r.caption || r.title) + '">' +
         '<img src="' + esc(srcs[0] || imgSrc(file, "gallery")) + '" alt="' + esc(r.title) + '"' +
