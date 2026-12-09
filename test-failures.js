@@ -608,10 +608,14 @@ const check = (name, pass, detail) => { results.push([name, pass, detail]); };
     check("the legacy gym file name resolves to the replacement photo",
       gi[1].getAttribute("src") === "images/gallery/gym-fitness-centre.jpeg",
       gi[1].getAttribute("src"));
-    check("photos with embedded captions suppress the overlapping website caption",
-      gi[0].parentNode.classList.contains("captioned-photo") &&
-        gi[1].parentNode.classList.contains("captioned-photo"),
-      gi[0].parentNode.className + " " + gi[1].parentNode.className);
+    check("gallery titles remain available but are not overlaid on the photos",
+      gi.every(i => {
+        const caption = i.parentNode.querySelector("figcaption");
+        return !!caption && g.getComputedStyle(caption).display === "none";
+      }), gi.length + " captions hidden");
+    check("the obsolete placeholder artwork notice is removed",
+      !/Placeholder artwork is shown/.test(g.document.body.textContent),
+      "notice absent");
     check("a bare gallery name is served from images/gallery/",
       gi[2].getAttribute("src") === "images/gallery/pool.jpg",
       gi[2].getAttribute("src"));
